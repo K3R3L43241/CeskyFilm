@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Český Film - czeska restauracja i pub w historycznym sercu Łodzi."
+    />
+    <title>Český Film | Restauracja i Pub w Łodzi</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      tailwind = {
+        theme: {
+          extend: {
+            colors: {
+              matte: "#121212",
+              pearl: "#F5F5F5",
+              copper: "#9E3D2A",
+              brass: "#B8975E",
+              graphite: "#1B1B1B",
+            },
+            fontFamily: {
+              serif: ["Playfair Display", "serif"],
+              sans: ["Montserrat", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: #121212;
+        color: #f5f5f5;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 60;
+        opacity: 0.08;
+        background-image:
+          radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.45) 0 1px, transparent 1px),
+          radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.35) 0 1px, transparent 1px);
+        background-size: 4px 4px, 7px 7px;
+        mix-blend-mode: overlay;
+      }
+
+      .nav-scrolled {
+        background: rgba(18, 18, 18, 0.88);
+        border-bottom-color: rgba(184, 151, 94, 0.2);
+        box-shadow: 0 18px 42px rgba(0, 0, 0, 0.28);
+        backdrop-filter: blur(16px);
+      }
+
+      .film-strip-bottom::after,
+      .film-strip-frame::before,
+      .film-strip-frame::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        height: 18px;
+        background:
+          linear-gradient(90deg, #b8975e 0 12px, transparent 12px 28px) repeat-x,
+          linear-gradient(#b8975e, #b8975e);
+        background-size: 28px 18px, 100% 2px;
+        background-position: left center, left center;
+        opacity: 0.9;
+      }
+
+      .film-strip-bottom::after {
+        bottom: 0;
+      }
+
+      .film-strip-frame::before {
+        top: 0;
+        transform: translateY(-50%);
+      }
+
+      .film-strip-frame::after {
+        bottom: 0;
+        transform: translateY(50%);
+      }
+
+      .cinema-mask {
+        -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+        mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+      }
+
+      .hide-scrollbar {
+        scrollbar-width: none;
+      }
+
+      .hide-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+
+      .tab-panel {
+        animation: menuFade 360ms ease both;
+      }
+
+      @keyframes menuFade {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+
+  <body class="font-sans antialiased">
+    <header
+      id="navbar"
+      class="fixed left-0 top-0 z-50 w-full border-b border-transparent transition-all duration-500"
+    >
+      <nav
+        class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-8"
+        aria-label="Główna nawigacja"
+      >
+        <a href="#hero" class="font-serif text-2xl font-bold tracking-wide text-brass md:text-3xl">
+          Český Film
+        </a>
+
+        <div class="hidden items-center gap-8 text-sm font-semibold uppercase tracking-[0.22em] lg:flex">
+          <a class="transition-colors duration-300 hover:text-copper" href="#menu">Menu</a>
+          <a class="transition-colors duration-300 hover:text-copper" href="#pub">Pub</a>
+          <a class="transition-colors duration-300 hover:text-copper" href="#lokalizacja">Lokalizacja</a>
+          <a class="transition-colors duration-300 hover:text-copper" href="#kontakt">Kontakt</a>
+        </div>
+
+        <div class="hidden items-center gap-4 lg:flex">
+          <a
+            href="#kontakt"
+            class="border border-copper px-5 py-3 text-xs font-bold uppercase tracking-[0.2em] text-copper transition-all duration-300 hover:bg-copper hover:text-white"
+          >
+            Zarezerwuj stolik
+          </a>
+        </div>
+
+        <button
+          id="menuButton"
+          class="flex h-11 w-11 items-center justify-center border border-brass/50 text-brass lg:hidden"
+          type="button"
+          aria-controls="mobileMenu"
+          aria-expanded="false"
+          aria-label="Otwórz menu"
+        >
+          <span class="block h-0.5 w-5 bg-current"></span>
+        </button>
+      </nav>
+
+      <div
+        id="mobileMenu"
+        class="hidden border-t border-brass/10 bg-matte/95 px-5 pb-6 pt-2 backdrop-blur-xl lg:hidden"
+      >
+        <div class="flex flex-col gap-4 text-sm font-semibold uppercase tracking-[0.2em]">
+          <a class="py-2 transition-colors duration-300 hover:text-copper" href="#menu">Menu</a>
+          <a class="py-2 transition-colors duration-300 hover:text-copper" href="#pub">Pub</a>
+          <a class="py-2 transition-colors duration-300 hover:text-copper" href="#lokalizacja">Lokalizacja</a>
+          <a class="py-2 transition-colors duration-300 hover:text-copper" href="#kontakt">Kontakt</a>
+          <a
+            href="#kontakt"
+            class="mt-2 border border-copper px-5 py-3 text-center text-xs font-bold uppercase tracking-[0.2em] text-copper transition-all duration-300 hover:bg-copper hover:text-white"
+          >
+            Zarezerwuj stolik
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section
+        id="hero"
+        class="film-strip-bottom relative flex min-h-screen items-center justify-center overflow-hidden bg-matte px-5 py-28"
+      >
+        <div
+          class="absolute inset-0 bg-cover bg-center"
+          style="background-image: url('https://source.unsplash.com/1600x900/?dark,cinema,pub');"
+          aria-hidden="true"
+        ></div>
+        <div
+          class="absolute inset-0 bg-gradient-to-b from-matte/80 via-matte/70 to-matte"
+          aria-hidden="true"
+        ></div>
+
+        <div class="relative z-10 mx-auto max-w-5xl text-center">
+          <p class="mb-5 text-xs font-bold uppercase tracking-[0.5em] text-copper md:text-sm">
+            Restauracja & Pub
+          </p>
+          <h1 class="font-serif text-5xl font-extrabold leading-tight text-pearl md:text-7xl lg:text-8xl">
+            CZESKI KADR NA MAPIE ŁODZI
+          </h1>
+          <h2 class="mx-auto mt-6 max-w-3xl text-lg font-medium leading-relaxed text-brass md:text-2xl">
+            Autentyczne smaki południowych sąsiadów w historycznym sercu miasta.
+          </h2>
+          <p class="mx-auto mt-6 max-w-3xl text-base font-light leading-8 text-pearl/80 md:text-lg">
+            Zapraszamy do Český Film - jedynej restauracji w Łodzi, gdzie oryginalne czeskie
+            receptury ożywają w scenerii pofabrycznego kompleksu Scheiblera.
+          </p>
+
+          <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+            <a
+              href="#menu"
+              class="w-full bg-copper px-8 py-4 text-center text-sm font-bold uppercase tracking-[0.2em] text-white transition-all duration-300 hover:bg-[#833121] sm:w-auto"
+            >
+              Poznaj menu
+            </a>
+            <a
+              href="#kontakt"
+              class="w-full border border-brass px-8 py-4 text-center text-sm font-bold uppercase tracking-[0.2em] text-brass transition-all duration-300 hover:bg-brass hover:text-matte sm:w-auto"
+            >
+              Rezerwacja online
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="lokalizacja"
+        class="bg-gradient-to-b from-matte via-graphite to-matte px-5 py-24 md:px-8 lg:py-32"
+      >
+        <div class="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-[0.8fr_1.2fr]">
+          <div>
+            <p class="mb-4 text-xs font-bold uppercase tracking-[0.45em] text-copper">
+              Klimat i lokalizacja
+            </p>
+            <h2 class="font-serif text-4xl font-bold leading-tight text-brass md:text-6xl">
+              Scenografia pełna historii.
+            </h2>
+            <p class="mt-7 text-lg font-light leading-9 text-pearl/75">
+              Położenie na terenach pofabrycznego kompleksu u Scheiblera to nasz ukryty atut.
+              Zapewniamy odpoczynek od miejskiego zgiełku w otoczeniu surowej, historycznej cegły
+              i eleganckich wnętrz.
+            </p>
+          </div>
+
+          <div class="film-strip-frame relative py-5">
+            <div class="cinema-mask overflow-hidden border border-brass/25">
+              <img
+                src="https://source.unsplash.com/1200x800/?old,brick,industrial"
+                alt="Historyczna cegła i industrialne wnętrze restauracji"
+                class="h-[360px] w-full object-cover grayscale transition duration-700 hover:grayscale-0 md:h-[520px]"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="menu" class="bg-matte px-5 py-24 md:px-8 lg:py-32">
+        <div class="mx-auto max-w-7xl border-t border-copper/80 pt-16">
+          <div class="mx-auto max-w-4xl text-center">
+            <h2 class="font-serif text-4xl font-bold leading-tight text-pearl md:text-6xl">
+              KARTA DAŃ
+            </h2>
+            <p class="mt-5 text-base font-medium text-brass md:text-xl">
+              Odkryj nasz filmowy scenariusz smaków.
+            </p>
+          </div>
+
+          <div
+            class="hide-scrollbar mx-auto mt-12 flex max-w-5xl gap-3 overflow-x-auto border-b border-[#333333] md:justify-center"
+            role="tablist"
+            aria-label="Kategorie menu"
+          >
+            <button
+              class="menu-tab shrink-0 border-b-4 border-copper px-4 py-4 text-sm font-bold uppercase tracking-[0.18em] text-brass transition-colors duration-300"
+              type="button"
+              data-target="seasonal"
+              role="tab"
+              aria-selected="true"
+            >
+              Wkładka Sezonowa
+            </button>
+            <button
+              class="menu-tab shrink-0 border-b-4 border-transparent px-4 py-4 text-sm font-bold uppercase tracking-[0.18em] text-[#A0A0A0] transition-colors duration-300 hover:text-brass"
+              type="button"
+              data-target="starters"
+              role="tab"
+              aria-selected="false"
+            >
+              Przystawki
+            </button>
+            <button
+              class="menu-tab shrink-0 border-b-4 border-transparent px-4 py-4 text-sm font-bold uppercase tracking-[0.18em] text-[#A0A0A0] transition-colors duration-300 hover:text-brass"
+              type="button"
+              data-target="mains"
+              role="tab"
+              aria-selected="false"
+            >
+              Dania Główne
+            </button>
+            <button
+              id="pub"
+              class="menu-tab shrink-0 border-b-4 border-transparent px-4 py-4 text-sm font-bold uppercase tracking-[0.18em] text-[#A0A0A0] transition-colors duration-300 hover:text-brass"
+              type="button"
+              data-target="beer"
+              role="tab"
+              aria-selected="false"
+            >
+              Piwo z kija
+            </button>
+          </div>
+
+          <div class="mx-auto mt-12 max-w-6xl">
+            <div class="tab-panel grid grid-cols-1 gap-x-12 gap-y-8 md:grid-cols-2" data-panel="seasonal">
+              <article>
+                <div class="flex items-end gap-3">
+                  <h3 class="text-lg font-bold text-pearl">Kaczka z modrą kapustą</h3>
+                  <span class="mb-1 flex-grow border-b border-dotted border-gray-600"></span>
+                  <p class="text-lg font-bold text-copper">68 zł</p>
+                </div>
+                <p class="mt-2 text-sm leading-6 text-[#A0A0A0]">
+                  Pieczone udo kaczki, kapusta z czerwonym winem, knedliki ziemniaczane.
+                </p>
+              </article>
+              <article>
+                <div class="flex items-end gap-3">
+                  <h3 class="text-lg font-bold text-pearl">
+                    Borowikowa kulajda
+                    <span class="ml-2 bg-copper px-2 py-0.5 text-[10px] uppercase tracking-[0.16em] text-white">New</span>
+                  </h3>
+                  <span class="mb-1 flex-grow border-b border-dotted border-gray-600"></span>
+                  <p class="text-lg font-bold text-copper">34 zł</p>
+                </div>
+                <p class="mt-2 text-sm leading-6 text-[#A0A0A0]">
+                  Kremowa zupa z borowikami, koperkiem, jajkiem i ziemniakami.
+                </p>
+              </article>
+              <article>
+                <div class="flex items-end gap-3">
+                  <h3 class="text-lg font-bold text-pearl">Polędwiczka w sosie piwnym</h3>
+                  <span class="mb-1 flex-grow border-b border-dotted border-gray-600"></span>
+                  <p class="text-lg font-bold text-copper">62 zł</p>
+                </div>
+                <p class="mt-2 text-sm leading-6 text-[#A0A0A0]">
+                  Wieprzowina, sos na ciemnym lagerze, karmelizowana cebula, puree chrzanowe.
+                </p>
+              </article>
+              <article>
+                <div class="flex items-end gap-3">
+                  <h3 class="text-lg font-bold text-pearl">Knedle śliwkowe</h3>
+                  <span class="mb-1 flex-grow border-b border-dotted border-gray-600"></span>
+                  <p class="text-lg font-bold text-copper">31 zł</p>
+                </div>
+                <p class="mt-2 text-sm leading-6 text-[#A0A0A0]">
+                  Masło, cynamon, palona bułka tarta i kwaśna śmietana.
+                </p>
+              </article>
+            </div>
+
+            <div class="tab-panel hidden grid-cols-1 gap-x-12 gap-y-8 md:grid-cols-2" data-panel="starters">
+              <article>
+                <div class="flex items-end gap-3">
+                  <h3 class="text-lg font-bold text-pearl">Nakládaný hermelín</h3>
+                  <span class="mb-1 flex-grow border-b border-dotted border-gray-600"></span>
+                  <p class="text-lg font-bold text-copper">32 zł</p>
+                </div>
+                <p class="mt-2 text-sm leading-6 text-[#A0A0A0]">
+                  Marynowany ser pleśniowy, cebula, czosnek, zioła i pieczywo.
+                </p>
+              </article>
+              <article>
+                <div class="flex items-end gap-3">
+                  <h3 class="text-lg font-bold text-pearl">Topinky z czosnkiem</h3>
+                  <span class="mb-1 flex-grow border-b border-dotted border-gray-600"></span>
+                  <p class="text-lg font-bold text-copper">24 zł</p>
+                </div>
+                <p class="mt-2 text-sm leading-6 text-[#A0A0A0]">
+                  Chrupiące grzanki, pasta z pieczonej papryki i świeże zioła.
+                </p>
+              </article>
+              <article>
+                <div class="flex items-end gap-3">
+                  <h3 class="text-lg font-bold text-pearl">Tatar po czesku</h3>
+                  <span class="mb-1 flex-grow border-b border-dotted border-gray-600"></span>
+                  <p class="text-lg font-bold text-copper">46 zł</p>
+                </div>
+                <p class="mt-2 text-sm leading-6 text-[#A0A0A0]">
+                  Siekana wołowina, żółtko, pikle, musztarda i domowe pieczywo.
+                </p>
+              </article>
+              <article>
+                <div class="flex items-end gap-3">
+                  <h3 class="text-lg font-bold text-pearl">
+                    Smažený květák
+                    <span class="ml-2 bg-brass px-2 py-0.5 text-[10px] uppercase tracking-[0.16em] text-matte">Vege</span>
+                  </h3>
+                  <span class="mb-1 flex-grow border-b border-dotted border-gray-600"></span>
+                  <p class="text-lg font-bold text-copper">29 zł</p>
+                </div>
+                <p class="mt-2 text-sm leading-6 text-[#A0A0A0]">
+                  Panierowany kalafior, sos tatarski, marynowane warzywa.
+                </p>
+              </article>
+            </div>
+
+            <div class="tab-panel hidden grid-cols-1 gap-x-12 gap-y-8 md:grid-cols-2" data-panel="mains">
+              <article>
+                <div class="flex items-end gap-3">
+                  <h3 class="text-lg font-bold text-pearl">Svíčková na śmietanie</h3>
+                  <span class="mb-1 flex-grow border-b border-dotted border-gray-600"></span>
+                  <p class="text-lg font-bold text-copper">59 zł</p>
+                </div>
+                <p class="mt-2 text-sm leading-6 text-[#A0A0A0]">
+                  Wołowina w sosie warzywno-śmietanowym, knedliki i żurawina.
+                </p>
+              </article>
+              <article>
+                <div class="flex items-end gap-3">
+                  <h3 class="text-lg font-bold text-pearl">Vepřo knedlo zelo</h3>
+                  <span class="mb-1 flex-grow border-b border-dotted border-gray-600"></span>
+                  <p class="text-lg font-bold text-copper">54 zł</p>
+                </div>
+                <p class="mt-2 text-sm leading-6 text-[#A0A0A0]">
+                  Pieczona wieprzowina, kapusta zasmażana i knedliki houskowe.
+                </p>
+              </article>
+              <article>
+                <div class="flex items-end gap-3">
+                  <h3 class="text-lg font-bold text-pearl">Gulasz z knedlikiem</h3>
+                  <span class="mb-1 flex-grow border-b border-dotted border-gray-600"></span>
+                  <p class="text-lg font-bold text-copper">52 zł</p>
+                </div>
+                <p class="mt-2 text-sm leading-6 text-[#A0A0A0]">
+                  Długo duszona wołowina, ciemny sos, cebula i klasyczne knedliki.
+                </p>
+              </article>
+              <article>
+                <div class="flex items-end gap-3">
+                  <h3 class="text-lg font-bold text-pearl">
+                    Smažený sýr
+                    <span class="ml-2 bg-brass px-2 py-0.5 text-[10px] uppercase tracking-[0.16em] text-matte">Vege</span>
+                  </h3>
+                  <span class="mb-1 flex-grow border-b border-dotted border-gray-600"></span>
+                  <p class="text-lg font-bold text-copper">43 zł</p>
+                </div>
+                <p class="mt-2 text-sm leading-6 text-[#A0A0A0]">
+                  Panierowany ser, frytki, sos tatarski i kiszone dodatki.
+                </p>
+              </article>
+            </div>
+
+            <div class="tab-panel hidden grid-cols-1 gap-x-12 gap-y-8 md:grid-cols-2" data-panel="beer">
+              <article>
+                <div class="flex items-end gap-3">
+                  <h3 class="text-lg font-bold text-pearl">Černá Hora Ležák</h3>
+                  <span class="mb-1 flex-grow border-b border-dotted border-gray-600"></span>
+                  <p class="text-lg font-bold text-copper">17 zł</p>
+                </div>
+                <p class="mt-2 text-sm leading-6 text-[#A0A0A0]">
+                  Klasyczny jasny lager z wyraźną goryczką i czystym finiszem.
+                </p>
+              </article>
+              <article>
+                <div class="flex items-end gap-3">
+                  <h3 class="text-lg font-bold text-pearl">Páter 11°</h3>
+                  <span class="mb-1 flex-grow border-b border-dotted border-gray-600"></span>
+                  <p class="text-lg font-bold text-copper">18 zł</p>
+                </div>
+                <p class="mt-2 text-sm leading-6 text-[#A0A0A0]">
+                  Pełniejsze piwo beczkowe o słodowym profilu i złotej barwie.
+                </p>
+              </article>
+              <article>
+                <div class="flex items-end gap-3">
+                  <h3 class="text-lg font-bold text-pearl">Granát</h3>
+                  <span class="mb-1 flex-grow border-b border-dotted border-gray-600"></span>
+                  <p class="text-lg font-bold text-copper">19 zł</p>
+                </div>
+                <p class="mt-2 text-sm leading-6 text-[#A0A0A0]">
+                  Półciemny lager z nutami karmelu, skórki chleba i prażonego słodu.
+                </p>
+              </article>
+              <article>
+                <div class="flex items-end gap-3">
+                  <h3 class="text-lg font-bold text-pearl">Pszeniczne sezonowe</h3>
+                  <span class="mb-1 flex-grow border-b border-dotted border-gray-600"></span>
+                  <p class="text-lg font-bold text-copper">20 zł</p>
+                </div>
+                <p class="mt-2 text-sm leading-6 text-[#A0A0A0]">
+                  Rotacyjna propozycja z kranu, dobierana do aktualnej wkładki menu.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="kontakt" class="bg-graphite px-5 py-20 md:px-8">
+        <div class="mx-auto grid max-w-7xl gap-10 md:grid-cols-[1fr_auto] md:items-end">
+          <div>
+            <p class="mb-4 text-xs font-bold uppercase tracking-[0.45em] text-copper">
+              Kontakt
+            </p>
+            <h2 class="font-serif text-4xl font-bold text-brass md:text-5xl">
+              Zarezerwuj stolik w Český Film.
+            </h2>
+            <p class="mt-5 max-w-2xl text-pearl/70">
+              Rezerwacje online zostaną podpięte pod widget zjedz.my. Do tego czasu sekcja może
+              prowadzić do telefonu, mapy lub formularza kontaktowego.
+            </p>
+          </div>
+          <a
+            href="tel:+48000000000"
+            class="inline-flex justify-center border border-copper px-8 py-4 text-sm font-bold uppercase tracking-[0.2em] text-copper transition-all duration-300 hover:bg-copper hover:text-white"
+          >
+            Zadzwoń teraz
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-brass/10 bg-matte px-5 py-8 text-center text-sm text-pearl/50 md:px-8">
+      <p>© 2026 Český Film. Restauracja i pub w Łodzi.</p>
+    </footer>
+
+    <script>
+      const navbar = document.getElementById("navbar");
+      const menuButton = document.getElementById("menuButton");
+      const mobileMenu = document.getElementById("mobileMenu");
+      const mobileLinks = mobileMenu.querySelectorAll("a");
+      const menuTabs = document.querySelectorAll(".menu-tab");
+      const tabPanels = document.querySelectorAll(".tab-panel");
+
+      function updateNavbar() {
+        navbar.classList.toggle("nav-scrolled", window.scrollY > 24);
+      }
+
+      function closeMobileMenu() {
+        mobileMenu.classList.add("hidden");
+        menuButton.setAttribute("aria-expanded", "false");
+      }
+
+      function activateTab(tab) {
+        const target = tab.dataset.target;
+
+        menuTabs.forEach((button) => {
+          button.classList.remove("border-copper", "text-brass");
+          button.classList.add("border-transparent", "text-[#A0A0A0]");
+          button.setAttribute("aria-selected", "false");
+        });
+
+        tab.classList.add("border-copper", "text-brass");
+        tab.classList.remove("border-transparent", "text-[#A0A0A0]");
+        tab.setAttribute("aria-selected", "true");
+
+        tabPanels.forEach((panel) => {
+          const isActive = panel.dataset.panel === target;
+          panel.classList.toggle("hidden", !isActive);
+          panel.classList.toggle("grid", isActive);
+
+          if (isActive) {
+            panel.style.animation = "none";
+            panel.offsetHeight;
+            panel.style.animation = "";
+          }
+        });
+      }
+
+      window.addEventListener("scroll", updateNavbar, { passive: true });
+      window.addEventListener("load", updateNavbar);
+
+      menuButton.addEventListener("click", () => {
+        const isOpen = !mobileMenu.classList.contains("hidden");
+        mobileMenu.classList.toggle("hidden");
+        menuButton.setAttribute("aria-expanded", String(!isOpen));
+      });
+
+      mobileLinks.forEach((link) => {
+        link.addEventListener("click", closeMobileMenu);
+      });
+
+      menuTabs.forEach((tab) => {
+        tab.addEventListener("click", () => activateTab(tab));
+      });
+    </script>
+  </body>
+</html>
